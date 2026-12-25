@@ -38,6 +38,10 @@
           "named": true
         },
         {
+          "type": "extras",
+          "named": true
+        },
+        {
           "type": "global_opt",
           "named": true
         },
@@ -70,6 +74,10 @@
       "types": [
         {
           "type": "argument",
+          "named": true
+        },
+        {
+          "type": "extras",
           "named": true
         },
         {
