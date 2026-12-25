@@ -238,10 +238,12 @@ Paths that do not start with a dot or a slash
 downloads/example-1.0-py3-none-any.whl
 ~/packages/example-1.0.tar.gz
 C:\packages\example-1.0.tar.gz
+C:/packages/example-1.0.tar.gz
 
 --------------------------------------------------------------------------------
 
 (file
+  (path)
   (path)
   (path)
   (path))

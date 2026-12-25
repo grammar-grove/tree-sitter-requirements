@@ -71,7 +71,7 @@ export default grammar({
                 // a line with a path separator is a path too: "downloads/x.whl", "~/x.tar.gz"
                 /(~|[a-zA-Z0-9_][^\s;\[\]\/\\:@=<>!~(#]*)\/([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
                 // a Windows drive
-                /[a-zA-Z]:\\([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
+                /[a-zA-Z]:(\\|\/[^\/\s;\[])([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
               ),
             ),
             $.path,
