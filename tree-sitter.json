@@ -5,16 +5,13 @@
       "name": "requirements",
       "title": "pip requirements",
       "scope": "source.requirements",
-      "file-types": [
-        "requirements.txt",
-        "pip"
-      ],
+      "file-types": ["requirements.txt", "pip"],
       "injection-regex": "^requirements$",
       "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
-    "version": "0.6.1",
+    "version": "0.1.0",
     "description": "pip requirements grammar for tree-sitter",
     "authors": [
       {
@@ -24,7 +21,8 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-requirements"
-    }
+      "repository": "https://github.com/grammar-grove/tree-sitter-requirements"
+    },
+    "license": "MIT"
   }
 }
