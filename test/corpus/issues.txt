@@ -12,4 +12,4 @@ numpy==1.0 # comment
     (version_spec
       (version_cmp)
       (version)))
-    (comment))
+  (comment))

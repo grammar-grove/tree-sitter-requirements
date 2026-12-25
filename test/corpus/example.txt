@@ -192,3 +192,75 @@ FooProject == 1.2 \
       (linebreak)
       (option)
       (argument))))
+
+================================================================================
+A space before the comma of a version list
+================================================================================
+pkg >= 1.0 , < 2.0
+
+--------------------------------------------------------------------------------
+
+(file
+  (requirement
+    (package)
+    (version_spec
+      (version_cmp)
+      (version)
+      (version_cmp)
+      (version))))
+
+================================================================================
+An environment variable as an index URL
+================================================================================
+--index-url ${INDEX_URL}
+--extra-index-url=${MIRROR}/simple
+-i ${INDEX_URL}
+
+--------------------------------------------------------------------------------
+
+(file
+  (global_opt
+    (option)
+    (url
+      (env_var)))
+  (global_opt
+    (option)
+    (url
+      (env_var)))
+  (global_opt
+    (option)
+    (url
+      (env_var))))
+
+================================================================================
+Paths that do not start with a dot or a slash
+================================================================================
+downloads/example-1.0-py3-none-any.whl
+~/packages/example-1.0.tar.gz
+C:\packages\example-1.0.tar.gz
+
+--------------------------------------------------------------------------------
+
+(file
+  (path)
+  (path)
+  (path))
+
+================================================================================
+Release selection options
+================================================================================
+--all-releases :all:
+--only-final example
+--no-require-hashes
+
+--------------------------------------------------------------------------------
+
+(file
+  (global_opt
+    (option)
+    (argument))
+  (global_opt
+    (option)
+    (argument))
+  (global_opt
+    (option)))

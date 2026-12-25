@@ -68,6 +68,10 @@ export default grammar({
                 /[./]([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
                 // pip expands the variable first; with a "/" after it, the line is a path
                 /\$\{[A-Z0-9_]+\}\/([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
+                // a line with a path separator is a path too: "downloads/x.whl", "~/x.tar.gz"
+                /(~|[a-zA-Z0-9_][^\s;\[\]\/\\:@=<>!~(#]*)\/([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
+                // a Windows drive
+                /[a-zA-Z]:\\([^\s;\[]|\[[^\]\s;]*\][^\s;\[])*/,
               ),
             ),
             $.path,
@@ -161,9 +165,12 @@ export default grammar({
           $.version_cmp,
           optional($._space),
           $.version,
-          repeat(seq(optional($._space), ",", optional($._space), $.version_cmp, optional($._space), $.version)),
+          repeat(seq($._comma, optional($._space), $.version_cmp, optional($._space), $.version)),
         ),
       ),
+
+    // one token with the space before it, so that "1.0 , <2" needs no lookahead past the space
+    _comma: (_) => alias(token(/[ \t]*,/), ","),
 
     version: (_) => /[a-zA-Z0-9*!+._-]+/,
 
@@ -210,17 +217,23 @@ export default grammar({
         1,
         choice(
           seq(
-            alias(choice("--no-binary", "--only-binary", "--trusted-host", "--use-feature"), $.option),
+            alias(
+              choice(
+                "--no-binary",
+                "--only-binary",
+                "--all-releases",
+                "--only-final",
+                "--trusted-host",
+                "--use-feature",
+              ),
+              $.option,
+            ),
             choice("=", $._space),
             choice($.argument, $.quoted_string),
           ),
-          alias(choice("--no-index", "--prefer-binary", "--require-hashes", "--pre"), $.option),
-          seq(alias("-i", $.option), optional($._space), choice($.url, $.quoted_string)),
-          seq(
-            alias(choice("--index-url", "--extra-index-url"), $.option),
-            choice("=", $._space),
-            choice($.url, $.quoted_string),
-          ),
+          alias(choice("--no-index", "--prefer-binary", "--require-hashes", "--no-require-hashes", "--pre"), $.option),
+          seq(alias("-i", $.option), optional($._space), $._url_argument),
+          seq(alias(choice("--index-url", "--extra-index-url"), $.option), choice("=", $._space), $._url_argument),
           seq(
             alias(choice("-c", "-r"), $.option),
             optional($._space),
@@ -239,6 +252,11 @@ export default grammar({
           ),
         ),
       ),
+
+    // pip expands variables first, so one may stand for the start or all of an index URL
+    _url_argument: ($) => choice($.url, alias($._env_url, $.url), $.quoted_string),
+
+    _env_url: ($) => seq($.env_var, repeat(choice($.env_var, token.immediate(/[^\s$]+|\$/)))),
 
     // the argument of -e and -f: a path that may end in the extras of the project
     _project_path: ($) => seq(alias($._project_argument, $.path), optional(alias($._path_extras, $.extras))),
