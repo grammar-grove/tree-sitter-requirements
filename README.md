@@ -19,8 +19,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- A `#` with no whitespace before it is not a comment to pip. The tree is marked as having an error, but the recovery
-  still yields a `comment` node and no visible `ERROR` node.
+- A `#` with no whitespace before it is not a comment to pip. After a name, version or marker it gives an `ERROR` node
+  (`foo==1.0#bar`).
 - Templated files (Jinja in a `requirements.txt`) do not parse: they are Jinja until rendered, not requirements files.
 
 ## Develop
